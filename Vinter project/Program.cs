@@ -9,6 +9,8 @@
 // else if player lose or draw , it gets stored and draw equals a coin flip 50/50
 
 
+// private/public are used to prevent unwanted access from other classes so users cant change certain values to exploit the game.
+
 
 
 // ----------------------------------------------------------------
@@ -44,7 +46,7 @@ public static void Main()
         ShowChoices();
 
         int player = GetPlayerChoice();
-        int computer = GetComputerChoice();
+        int computer = GetComputerChoice(player);
 
         CheckWinner(player, computer);
         ShowStats();
@@ -109,16 +111,33 @@ private static int GetPlayerChoice()
     }
 
 // Computers choice function
-    private static int GetComputerChoice()
+    private static int GetComputerChoice(int player)
     {
-        int random = Random.Shared.Next(choice.Length);
+        int chance = Random.Shared.Next(100);
 
-        return random;
+        if (chance > 20)
+        {
+            int computer = player + 1;
+
+            if (computer > 2)
+            {
+                computer = 0;
+            }
+            
+            return computer;
+        }
+
+        else
+        {
+            return Random.Shared.Next(choice.Length);
+        }
+
     }
 
-// Winnercheck
+// Winnercheck function
     private static void CheckWinner(int player, int computer)
-    {
+    {   
+        // Console sends both results
         Console.WriteLine($"Player: {choice[player]}");
         Console.WriteLine($"Computer: {choice[computer]}");
 
@@ -126,6 +145,7 @@ private static int GetPlayerChoice()
         {
             Console.WriteLine("Draw!");
             ++draws;
+            Coinflip();
         }
 
         else if (player == 0 && computer == 2)
@@ -134,12 +154,37 @@ private static int GetPlayerChoice()
             wins++;
         }
 
-        else if (player == 1 && computer == 2 )
+        else if (player == 1 && computer == 0 )
         {
-            
+            Console.WriteLine();
+        }
+        else if (player == 2 && computer == 1)
+        {
+            Console.WriteLine();
         }
 
 
+    }
+
+    private static void Coinflip()
+    {
+        Console.WriteLine("Flipping coin...");
+        Thread.Sleep(1000);
+
+        int coin = Random.Shared.Next(3);
+
+        if(coin == 0) {
+            Console.WriteLine("You won the 50/50!");
+            wins++;
+            money++;
+            
+        }
+
+        else
+        {
+            Console.WriteLine("You lost the 50/50!");
+            loses++;
+        }
     }
 
     private static void ShowStats()
